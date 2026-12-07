@@ -1,0 +1,29 @@
+@api = http://localhost:8080/api
+### create category (201)
+POST {{api}}/categories
+Content-Type: application/json
+
+{"name": "School"}
+### create task (use the category id from above)
+POST {{api}}/tasks
+Content-Type: application/json
+
+{"title": "Prepare demo", "categoryId": 1}
+### filter
+GET {{api}}/tasks?categoryId=1&done=false&q=demo
+### update
+PUT {{api}}/tasks/1
+Content-Type: application/json
+
+{"title": "Prepare demo", "done": true, "categoryId": 1}
+### validation error (400)
+POST {{api}}/tasks
+Content-Type: application/json
+
+{"title": ""}
+### not found (404)
+GET {{api}}/tasks/999999
+### category has tasks (409)
+DELETE {{api}}/categories/1
+### delete task (204)
+DELETE {{api}}/tasks/1

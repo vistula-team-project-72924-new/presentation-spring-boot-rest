@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Task manager</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui;max-width:48rem;margin:auto;padding:1rem}
+form,li{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}li span{flex:1}ul{padding:0}input,select,button{font:inherit;padding:.3rem}#msg{color:#c62828}</style>
+<h1>Task manager</h1><p id="msg" role="alert"></p>
+<h2>Categories</h2>
+<form id="cf"><input name="name" placeholder="New category" aria-label="Category name"><button>Add category</button></form><ul id="cats"></ul>
+<form id="mf"><select name="from" aria-label="Merge from"></select> into <select name="to" aria-label="Merge into"></select><button>Merge</button></form>
+<h2>Tasks</h2>
+<form id="tf"><input name="title" placeholder="Title" aria-label="Title"><input name="dueDate" type="date" aria-label="Due date"><select name="categoryId" aria-label="Category"></select><label><input name="done" type="checkbox"> Done</label><button>Save task</button><button type="reset">Clear</button></form>
+<form id="ff"><input name="q" placeholder="Search" aria-label="Search"><select name="categoryId" aria-label="Filter category"></select><select name="done" aria-label="Status"><option value="">Any status</option><option value="false">Open</option><option value="true">Done</option></select></form>
+<ul id="tasks"></ul>
+<script>
+const $=id=>document.getElementById(id);let editing=null;
+async function api(path,method='GET',body){
+  const r=await fetch('/api/'+path,{method,headers:{'Content-Type':'application/json'},body:body&&JSON.stringify(body)});
+  const d=r.status===204?null:await r.json();
+  if(!r.ok)throw Error(d.errors?Object.entries(d.errors).map(e=>e.join(': ')).join(', '):d.detail);
+  return d;
+}
+async function run(fn){$('msg').textContent='';try{await fn();await load()}catch(e){$('msg').textContent=e.message}}
+function row(text,actions){const li=document.createElement('li'),s=document.createElement('span');s.textContent=text;li.append(s);
+  for(const[label,fn]of actions){const b=document.createElement('button');b.textContent=label;b.onclick=fn;li.append(b)}return li}
+function options(sel,list,first){const v=sel.value;sel.replaceChildren(...(first?[new Option(first,'')]:[]),...list.map(c=>new Option(c.name,c.id)));if([...sel.options].some(o=>o.value===v))sel.value=v}
+async function load(){
+  const cats=await api('categories');
+  options($('tf').categoryId,cats);options($('ff').categoryId,cats,'All categories');options($('mf').from,cats);options($('mf').to,cats);
+  $('cats').replaceChildren(...cats.map(c=>row(c.name,[
+    ['Rename',()=>{const name=prompt('New name',c.name);if(name!==null)run(()=>api('categories/'+c.id,'PUT',{name}))}],
+    ['Delete',()=>run(()=>api('categories/'+c.id,'DELETE'))]])));
+  const list=await api('tasks?'+new URLSearchParams([...new FormData($('ff'))].filter(e=>e[1])));
+  $('tasks').replaceChildren(...list.map(t=>row(`${t.done?'✓ ':''}${t.title} (${t.categoryName}${t.dueDate?', due '+t.dueDate:''})`,[
+    ['Edit',()=>{const f=$('tf');editing=t.id;f.elements.title.value=t.title;f.dueDate.value=t.dueDate||'';f.categoryId.value=t.categoryId;f.done.checked=t.done}],
+    ['Delete',()=>run(()=>api('tasks/'+t.id,'DELETE'))]])));
+}
+$('cf').onsubmit=e=>{e.preventDefault();const f=e.target;run(async()=>{await api('categories','POST',{name:f.elements.name.value});f.reset()})};
+$('mf').onsubmit=e=>{e.preventDefault();const f=e.target;run(()=>api(`categories/${f.from.value}/merge-into/${f.to.value}`,'POST'))};
+$('tf').onsubmit=e=>{e.preventDefault();const f=e.target;run(async()=>{
+  await api('tasks'+(editing?'/'+editing:''),editing?'PUT':'POST',{title:f.elements.title.value,dueDate:f.dueDate.value||null,categoryId:f.categoryId.value||null,done:f.done.checked});f.reset()})};
+$('tf').onreset=()=>editing=null;
+$('ff').oninput=()=>run(()=>{});$('ff').onsubmit=e=>e.preventDefault();
+run(()=>{});
+</script></html>
