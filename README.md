@@ -1,6 +1,11 @@
 # Spring Boot REST application: task/category manager
 Build, run and test: [examples/backend/README.md](examples/backend/README.md)
 
+## Hosted demo
+
+- [Task Manager](https://a11-task-manager-demo.onrender.com/)
+- [Tasks REST endpoint](https://a11-task-manager-demo.onrender.com/api/tasks)
+
 ## Architecture
 ![Architecture](doc/architecture.png)
 ![Database](doc/database-schema.png)
