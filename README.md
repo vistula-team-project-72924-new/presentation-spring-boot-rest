@@ -12,7 +12,7 @@ Team Project – IT · Task and category manager · English presentation, 2 h 7 
 ## Links
 
 - [GitHub repository](https://github.com/vistula-team-project-73597/presentation-spring-boot-rest)
-- YouTube recording —
+- [YouTube recording](https://www.youtube.com/watch?v=PC1LpDaHl74)
 - [Editable PowerPoint with speaker notes](presentation.pptx)
 - [Hosted application](https://a11-task-manager-demo.onrender.com/) · [Public tasks API](https://a11-task-manager-demo.onrender.com/api/tasks)
 
