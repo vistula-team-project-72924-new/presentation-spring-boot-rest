@@ -6,12 +6,12 @@ Team Project – IT · Task and category manager · English presentation, 2 h 7 
 
 | Author | Contribution | Related project history |
 |---|---|---|
-| Mykhailo Sivak · 72924 · [vistula-team-project-72924-new](https://github.com/vistula-team-project-72924-new) | Supplied the original project archive with the Spring Boot application and HTML/JS interface, the SQL migration and integration test suite, and the initial slides and architecture diagrams. | The archive was incorporated in the [initial project import](https://github.com/vistula-team-project-73597/presentation-spring-boot-rest/commit/443c3ef). |
-| Damir Rymsha · 73597 · [vistula-team-project-73597](https://github.com/vistula-team-project-73597) | Prepared the project for a clean build and public deployment, verified the API and PostgreSQL behavior and captured the results, and produced the narrated recording, synchronized slides and documentation. | [Production database configuration](https://github.com/vistula-team-project-73597/presentation-spring-boot-rest/commit/68b1e96) · [Verification evidence](https://github.com/vistula-team-project-73597/presentation-spring-boot-rest/commit/0b8552c) · [Presentation history](https://github.com/vistula-team-project-73597/presentation-spring-boot-rest/commits/main/presentation.pptx) |
+| Mykhailo Sivak · 72924 · [vistula-team-project-72924-new](https://github.com/vistula-team-project-72924-new) | Supplied the original project archive with the Spring Boot application and HTML/JS interface, the SQL migration and integration test suite, and the initial slides and architecture diagrams. | The archive was incorporated in the [initial project import](https://github.com/vistula-team-project-72924-new/presentation-spring-boot-rest/commit/443c3ef). |
+| Damir Rymsha · 73597 · [vistula-team-project-73597](https://github.com/vistula-team-project-73597) | Prepared the project for a clean build and public deployment, verified the API and PostgreSQL behavior and captured the results, and produced the narrated recording, synchronized slides and documentation. | [Production database configuration](https://github.com/vistula-team-project-72924-new/presentation-spring-boot-rest/commit/68b1e96) · [Verification evidence](https://github.com/vistula-team-project-72924-new/presentation-spring-boot-rest/commit/0b8552c) · [Presentation history](https://github.com/vistula-team-project-72924-new/presentation-spring-boot-rest/commits/main/presentation.pptx) |
 
 ## Links
 
-- [GitHub repository](https://github.com/vistula-team-project-73597/presentation-spring-boot-rest)
+- [GitHub repository](https://github.com/vistula-team-project-72924-new/presentation-spring-boot-rest)
 - [YouTube recording](https://www.youtube.com/watch?v=PC1LpDaHl74)
 - [Editable PowerPoint with speaker notes](presentation.pptx)
 - [Hosted application](https://a11-task-manager-demo.onrender.com/) · [Public tasks API](https://a11-task-manager-demo.onrender.com/api/tasks)
